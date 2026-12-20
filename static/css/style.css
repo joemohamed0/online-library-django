@@ -1,0 +1,295 @@
+/* Online Library - simple stylesheet shared by all pages */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #222;
+}
+
+/* ----- header and menu ----- */
+header {
+  background-color: #1e4f8a;
+  color: white;
+  padding: 10px 30px;
+}
+
+header h1 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  display: inline;
+  margin-right: 8px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 6px 12px;
+  background-color: #2f69b3;
+  border-radius: 4px;
+}
+
+nav a:hover {
+  background-color: #f0a500;
+  color: black;
+}
+
+.hidden {
+  display: none;
+}
+
+.role-box {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* ----- main content ----- */
+main {
+  width: 900px;
+  margin: 20px auto;
+  background-color: white;
+  padding: 20px 30px;
+  border: 1px solid #ccc;
+}
+
+h2 {
+  color: #1e4f8a;
+  border-bottom: 2px solid #f0a500;
+  padding-bottom: 5px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #1e4f8a;
+  color: white;
+  font-size: 14px;
+}
+
+/* ----- buttons ----- */
+.btn {
+  background-color: #1e4f8a;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #163b69;
+}
+
+.btn-red {
+  background-color: #c0392b;
+}
+
+.btn:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+/* ----- status labels ----- */
+.available {
+  color: green;
+  font-weight: bold;
+}
+
+.borrowed {
+  color: red;
+  font-weight: bold;
+}
+
+/* ----- tables ----- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #bbb;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1e4f8a;
+  color: white;
+}
+
+/* ----- forms ----- */
+form {
+  margin-top: 10px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 300px;
+  padding: 6px;
+  margin-top: 4px;
+  border: 1px solid #888;
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+
+textarea {
+  height: 100px;
+}
+
+.required {
+  color: red;
+}
+
+.search-form input, .search-form select {
+  width: 160px;
+}
+
+/* ----- small boxes ----- */
+.message {
+  background-color: #dff0d8;
+  border: 1px solid green;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.empty-box {
+  background-color: #fff3cd;
+  border: 1px dashed #b8860b;
+  padding: 15px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.book-details p {
+  margin: 8px 0;
+}
+
+/* ================= Phase 2 ================= */
+
+/* navbar built by nav.js */
+nav li.nav-user {
+  color: #ffd27a;
+  font-size: 14px;
+  margin-left: 10px;
+  margin-right: 8px;
+}
+
+/* messages */
+.error-box {
+  background-color: #f8d7da;
+  border: 1px solid #c0392b;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.hint {
+  font-size: 13px;
+  color: #555;
+  margin: 3px 0 0 0;
+  font-weight: normal;
+}
+
+/* validation styling (:valid / :invalid) */
+.data-form input:valid,
+.data-form select:valid,
+.data-form textarea:valid {
+  border-color: #2e8b3d;
+}
+
+.data-form input:invalid,
+.data-form select:invalid,
+.data-form textarea:invalid {
+  border-color: #c0392b;
+  background-color: #fff8f8;
+}
+
+.data-form input[type="checkbox"] {
+  background: none;
+}
+
+/* delete confirmation dialog */
+dialog {
+  border: 2px solid #c0392b;
+  border-radius: 6px;
+  padding: 20px 25px;
+  max-width: 420px;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+dialog h3 {
+  margin-top: 0;
+  color: #c0392b;
+}
+
+.small-note {
+  font-size: 13px;
+  color: #555;
+}
+
+/* ================= Phase 3 ================= */
+
+/* errors that Django puts under a field */
+.errorlist {
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0;
+  color: #c0392b;
+  font-size: 13px;
+}
+
+/* errors for the whole form (for example a wrong login) */
+.errorlist.nonfield {
+  background-color: #f8d7da;
+  border: 1px solid #c0392b;
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* small POST forms used for buttons (borrow, return, delete, logout) */
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+.logout-form {
+  display: inline;
+  margin: 0;
+}
+
+/* the logout button looks like the other navbar links */
+.nav-button {
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  background-color: #2f69b3;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  background-color: #f0a500;
+  color: black;
+}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h2>Login</h2>
+<p>Fields marked with <span class="required">*</span> are required.</p>
+
+<form id="login-form" class="data-form" method="post" action="{% url 'login' %}">
+  {% csrf_token %}
+  {# "Invalid username or password" appears here #}
+  {{ form.non_field_errors }}
+  {% include "_field.html" with field=form.username %}
+  {% include "_field.html" with field=form.password %}
+
+  <label>{{ form.remember }} Remember me</label>
+  <br>
+  <button class="btn" type="submit">Login</button>
+</form>
+<p>Don't have an account? <a href="{% url 'signup' %}">Sign up here</a></p>
+{% endblock %}

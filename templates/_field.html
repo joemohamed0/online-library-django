@@ -1,0 +1,5 @@
+{# One form field: label, input, optional hint and its errors (used by every form) #}
+<label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required">*</span>{% endif %}</label>
+{{ field }}
+{% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+{{ field.errors }}

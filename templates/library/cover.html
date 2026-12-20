@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Cover{% endblock %}
+{% block content %}
+<h2>Project Cover Page</h2>
+<p>Faculty of Computing and Artificial Intelligence, Cairo University<br>
+IS231 - Web Technology - Project Phase 3</p>
+<table>
+  <tr><th>Project Name</th><td>Online Library</td></tr>
+  <tr><th>Project Number</th><td>2</td></tr>
+  <tr><th>Group Number</th><td>33</td></tr>
+  <tr><th>TA Name</th><td>Nourhan Hussein</td></tr>
+</table>
+<h2>Team Members</h2>
+<table>
+  <tr><th>Name</th><th>ID</th><th>Contribution (Phase 3)</th></tr>
+  <tr><td>Abdelazeez Makki</td><td>20210834</td><td>Admin book list, Add/Edit/Delete books (BookForm, delete confirmation)</td></tr>
+  <tr><td>Youssef Mohamed Ameen</td><td>20250783</td><td>Project setup, settings, base template, shared navbar, Home page and integration</td></tr>
+  <tr><td>Omer Nasraldin</td><td>20210722</td><td>Custom user model, Sign-up, Login, Logout and role checks</td></tr>
+  <tr><td>Chan Bagat</td><td>20230763</td><td>Book model, Catalogue search and Book Details</td></tr>
+  <tr><td>Amr Mohamed</td><td>20242441</td><td>My Borrowed Books and Borrow/Return</td></tr>
+</table>
+<p><a class="btn" href="{% url 'home' %}">Go to the website</a></p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if editing %}Edit Book{% else %}Add Book{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if editing %}Edit Book{% else %}Add Book{% endif %}</h2>
+<p>Fields marked with <span class="required">*</span> are required.</p>
+
+<form id="book-form" class="data-form" method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <label for="book-id">Book ID (created by the system)</label>
+  <input type="text" id="book-id" value="{% if editing %}{{ book.id }}{% endif %}" placeholder="Automatic" disabled>
+
+  {% include "_field.html" with field=form.title %}
+  {% include "_field.html" with field=form.author %}
+  {% include "_field.html" with field=form.category %}
+  {% include "_field.html" with field=form.description hint="20 to 500 characters." %}
+  <br>
+  <button class="btn" type="submit">Save Book</button>
+  <a class="btn btn-red" href="{% url 'manage_books' %}">Cancel</a>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/book-form.js' %}"></script>
+{% endblock %}

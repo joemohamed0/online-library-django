@@ -1,0 +1,27 @@
+{# The one shared navbar (was nav.js). It changes with the login state and the role. #}
+<nav>
+  <ul>
+    <li><a href="{% url 'home' %}">Home</a></li>
+    {% if not user.is_authenticated %}
+      <li><a href="{% url 'login' %}">Login</a></li>
+      <li><a href="{% url 'signup' %}">Sign Up</a></li>
+    {% elif user.role == "admin" %}
+      <li><a href="{% url 'manage_books' %}">Manage Books</a></li>
+      <li><a href="{% url 'add_book' %}">Add Book</a></li>
+    {% else %}
+      <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
+      <li><a href="{% url 'my_books' %}">My Borrowed Books</a></li>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+      <li class="nav-user">{{ user.username }} ({{ user.get_role_display }})</li>
+      <li>
+        {# Logout is a POST, so a link or a crawler can't log someone out #}
+        <form class="logout-form" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="nav-button" type="submit">Logout</button>
+        </form>
+      </li>
+    {% endif %}
+  </ul>
+</nav>

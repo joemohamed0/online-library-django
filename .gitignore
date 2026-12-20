@@ -1,0 +1,16 @@
+# Python virtual environment (everyone makes their own with pip install -r requirements.txt)
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Editor / IDE folders
+.vs/
+.vscode/
+.idea/
+
+# Windows / Mac system files
+Thumbs.db
+.DS_Store

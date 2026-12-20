@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Catalogue{% endblock %}
+{% block content %}
+<h2>Book Catalogue</h2>
+
+{# method="get": the filters go in the URL, e.g. /books/?title=clean&category=Technology #}
+<form class="search-form" method="get" action="{% url 'catalogue' %}">
+  <label for="{{ form.title.id_for_label }}">Title</label>
+  {{ form.title }}
+  <label for="{{ form.author.id_for_label }}">Author</label>
+  {{ form.author }}
+  <label for="{{ form.category.id_for_label }}">Category</label>
+  {{ form.category }}
+  <label for="{{ form.status.id_for_label }}">Availability</label>
+  {{ form.status }}
+  <br><br>
+  <button class="btn" type="submit">Search</button>
+  <a class="btn" href="{% url 'catalogue' %}">Clear</a>
+</form>
+
+<p role="status">{{ books|length }} book{{ books|length|pluralize }} found</p>
+
+{% if books %}
+<table>
+  <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for book in books %}
+    <tr>
+      <td><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.category }}</td>
+      <td class="{{ book.status|lower }}">{{ book.status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-box">
+  {% if library_empty %}
+    <p>The library has no books yet. Please check back later.</p>
+  {% else %}
+    <p>No books were found. Try another title, author or category.</p>
+    <a class="btn" href="{% url 'catalogue' %}">Clear the filters</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h2>Welcome to the Online Library</h2>
+<p>Search for books, borrow the ones that are available, and return them when you finish reading.</p>
+
+{# Buttons depend on who is logged in #}
+<p>
+{% if not user.is_authenticated %}
+  <a class="btn" href="{% url 'login' %}">Login</a>
+  <a class="btn" href="{% url 'signup' %}">Create Account</a>
+{% elif user.role == "admin" %}
+  <a class="btn" href="{% url 'manage_books' %}">Manage Books</a>
+  <a class="btn" href="{% url 'add_book' %}">Add Book</a>
+{% else %}
+  <a class="btn" href="{% url 'catalogue' %}">Browse Books</a>
+  <a class="btn" href="{% url 'my_books' %}">My Borrowed Books</a>
+{% endif %}
+</p>
+
+<h2>Recently Added Books</h2>
+{% if recent_books %}
+<table>
+  <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for book in recent_books %}
+    <tr>
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.category }}</td>
+      <td class="{{ book.status|lower }}">{{ book.status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-box">
+  <p>No books have been added to the library yet.</p>
+</div>
+{% endif %}
+{% endblock %}

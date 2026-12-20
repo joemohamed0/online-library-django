@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Admin Book List{% endblock %}
+{% block content %}
+<h2>Manage Books</h2>
+<p><a class="btn" href="{% url 'add_book' %}">Add New Book</a></p>
+
+{% if books %}
+<table>
+  <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Borrowed By</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for book in books %}
+    <tr>
+      <td>{{ book.id }}</td>
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.category }}</td>
+      <td class="{{ book.status|lower }}">{{ book.status }}</td>
+      <td>{{ book.borrowed_by|default:"-" }}</td>
+      <td>
+        <a class="btn" href="{% url 'edit_book' book.pk %}">Edit</a>
+        {% if book.is_available %}
+          {# Opens the confirmation dialog (admin-books.js) #}
+          <button class="btn btn-red delete-btn" type="button"
+                  data-title="{{ book.title }}" data-url="{% url 'delete_book' book.pk %}">Delete</button>
+        {% else %}
+          {# A borrowed book: no dialog, the server refuses and says why #}
+          <form class="inline-form" method="post" action="{% url 'delete_book' book.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-red" type="submit">Delete</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-box">
+  <p>There are no books yet. Use "Add New Book" to create the first one.</p>
+</div>
+{% endif %}
+
+<dialog id="delete-dialog">
+  <h3 id="dialog-title"></h3>
+  <p>This book will be deleted permanently. This action can't be undone.</p>
+  {# The real delete is this POST form; admin-books.js only fills in its action #}
+  <form id="delete-form" method="post" action="">
+    {% csrf_token %}
+    <button class="btn" type="button" id="dialog-cancel">Cancel</button>
+    <button class="btn btn-red" type="submit">Delete</button>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/admin-books.js' %}"></script>
+{% endblock %}

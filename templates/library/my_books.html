@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My Borrowed Books{% endblock %}
+{% block content %}
+<h2>My Borrowed Books</h2>
+
+{% if books %}
+<table>
+  <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Borrowed On</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for book in books %}
+    <tr>
+      <td><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.category }}</td>
+      <td>{{ book.borrow_date|date:"Y-m-d" }}</td>
+      <td>
+        <form class="inline-form" method="post" action="{% url 'return_book' book.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="my_books">
+          <button class="btn" type="submit">Return</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-box">
+  <p>You have not borrowed any books yet.</p>
+  <a class="btn" href="{% url 'catalogue' %}">Browse books</a>
+</div>
+{% endif %}
+{% endblock %}

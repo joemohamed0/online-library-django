@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Book Details{% endblock %}
+{% block content %}
+<h2>Book Details</h2>
+
+<div class="book-details">
+  <p><b>Book ID:</b> {{ book.id }}</p>
+  <p><b>Title:</b> {{ book.title }}</p>
+  <p><b>Author:</b> {{ book.author }}</p>
+  <p><b>Category:</b> {{ book.category }}</p>
+  <p><b>Description:</b> {{ book.description }}</p>
+  <p><b>Availability:</b> <span class="{{ book.status|lower }}">{{ book.status }}</span></p>
+  {% if book.borrowed_by == user %}
+    <p><b>You borrowed it on:</b> {{ book.borrow_date|date:"Y-m-d" }}</p>
+  {% endif %}
+</div>
+
+<p>
+{# Borrow and Return are small POST forms, the server checks everything again #}
+{% if book.is_available %}
+  <form class="inline-form" method="post" action="{% url 'borrow_book' book.pk %}">
+    {% csrf_token %}
+    <button class="btn" type="submit">Borrow this book</button>
+  </form>
+{% elif book.borrowed_by == user %}
+  <form class="inline-form" method="post" action="{% url 'return_book' book.pk %}">
+    {% csrf_token %}
+    <button class="btn" type="submit">Return this book</button>
+  </form>
+{% else %}
+  <button class="btn" type="button" disabled>Not available</button>
+{% endif %}
+  <a class="btn" href="{% url 'catalogue' %}">Back to catalogue</a>
+</p>
+{% endblock %}
